@@ -119,6 +119,60 @@
         <div class="hero-lado">
           <div class="hero-videos" id="hero-videos"></div>
           <p class="hero-pie" data-entrada>Haz clic en un video para verlo aquí mismo.</p>
+          <!-- Testimonios en audio: suenan solos al llegar aquí (ver script.js).
+               Para cambiar un audio, reemplaza el archivo en assets/audio/ y su data-nombre. -->
+          <div class="audios" id="audios" data-entrada aria-labelledby="audios-titulo">
+            <div class="audios-cabeza">
+              <div>
+                <h3 id="audios-titulo"><span class="audios-onda" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Escucha a mis clientes</h3>
+                <p>Audios reales que me enviaron mis clientes por WhatsApp.</p>
+              </div>
+              <button class="audios-sonido" id="audios-sonido" type="button" aria-pressed="false">
+                <svg class="icono-sonido" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+                <svg class="icono-silencio" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+                <span class="audios-sonido-texto">Silenciar</span>
+              </button>
+            </div>
+            <p class="audios-aviso" id="audios-aviso" hidden>Toca la página o el botón ▶ para escuchar los audios.</p>
+            <ul class="audios-lista">
+              <li class="audio" data-nombre="testimonio de cliente 1">
+                <button class="audio-play" type="button" aria-pressed="false" aria-label="Escuchar testimonio de cliente 1">
+                  <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                  <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                </button>
+                <div class="audio-cuerpo">
+                  <p class="audio-nombre">Cliente 1</p>
+                  <div class="audio-barra" aria-hidden="true"><span></span></div>
+                  <p class="audio-tiempo">0:10</p>
+                </div>
+                <audio src="assets/audio/testimonio-1.mp3" preload="metadata"></audio>
+              </li>
+              <li class="audio" data-nombre="testimonio de cliente 2">
+                <button class="audio-play" type="button" aria-pressed="false" aria-label="Escuchar testimonio de cliente 2">
+                  <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                  <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                </button>
+                <div class="audio-cuerpo">
+                  <p class="audio-nombre">Cliente 2</p>
+                  <div class="audio-barra" aria-hidden="true"><span></span></div>
+                  <p class="audio-tiempo">0:08</p>
+                </div>
+                <audio src="assets/audio/testimonio-2.mp3" preload="metadata"></audio>
+              </li>
+              <li class="audio" data-nombre="testimonio de cliente 3">
+                <button class="audio-play" type="button" aria-pressed="false" aria-label="Escuchar testimonio de cliente 3">
+                  <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                  <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                </button>
+                <div class="audio-cuerpo">
+                  <p class="audio-nombre">Cliente 3</p>
+                  <div class="audio-barra" aria-hidden="true"><span></span></div>
+                  <p class="audio-tiempo">0:24</p>
+                </div>
+                <audio src="assets/audio/testimonio-3.mp3" preload="metadata"></audio>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
       <a class="hero-scroll" href="#portafolio" data-entrada>
@@ -575,62 +629,6 @@
         </div>
       </div>
 
-      <!-- Testimonios en audio: suenan solos al llegar aquí (ver script.js).
-           Para cambiar un audio, reemplaza el archivo en assets/audio/ y su data-nombre. -->
-      <div class="contenedor">
-        <div class="audios" id="audios" aria-labelledby="audios-titulo">
-          <div class="audios-cabeza">
-            <div>
-              <h3 id="audios-titulo"><span class="audios-onda" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Escucha a mis clientes</h3>
-              <p>Audios reales que me enviaron mis clientes por WhatsApp.</p>
-            </div>
-            <button class="audios-sonido" id="audios-sonido" type="button" aria-pressed="false">
-              <svg class="icono-sonido" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-              <svg class="icono-silencio" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
-              <span class="audios-sonido-texto">Silenciar</span>
-            </button>
-          </div>
-          <p class="audios-aviso" id="audios-aviso" hidden>Toca la página o el botón ▶ para escuchar los audios.</p>
-          <ul class="audios-lista">
-            <li class="audio" data-nombre="testimonio de cliente 1">
-              <button class="audio-play" type="button" aria-pressed="false" aria-label="Escuchar testimonio de cliente 1">
-                <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-                <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-              </button>
-              <div class="audio-cuerpo">
-                <p class="audio-nombre">Cliente 1</p>
-                <div class="audio-barra" aria-hidden="true"><span></span></div>
-                <p class="audio-tiempo">0:10</p>
-              </div>
-              <audio src="assets/audio/testimonio-1.mp3" preload="metadata"></audio>
-            </li>
-            <li class="audio" data-nombre="testimonio de cliente 2">
-              <button class="audio-play" type="button" aria-pressed="false" aria-label="Escuchar testimonio de cliente 2">
-                <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-                <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-              </button>
-              <div class="audio-cuerpo">
-                <p class="audio-nombre">Cliente 2</p>
-                <div class="audio-barra" aria-hidden="true"><span></span></div>
-                <p class="audio-tiempo">0:08</p>
-              </div>
-              <audio src="assets/audio/testimonio-2.mp3" preload="metadata"></audio>
-            </li>
-            <li class="audio" data-nombre="testimonio de cliente 3">
-              <button class="audio-play" type="button" aria-pressed="false" aria-label="Escuchar testimonio de cliente 3">
-                <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-                <svg class="icono-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
-              </button>
-              <div class="audio-cuerpo">
-                <p class="audio-nombre">Cliente 3</p>
-                <div class="audio-barra" aria-hidden="true"><span></span></div>
-                <p class="audio-tiempo">0:24</p>
-              </div>
-              <audio src="assets/audio/testimonio-3.mp3" preload="metadata"></audio>
-            </li>
-          </ul>
-        </div>
-      </div>
     </section>
 
     <!-- CONTACTO -->

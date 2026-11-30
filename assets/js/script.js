@@ -220,20 +220,6 @@
     art.appendChild(abrir);
 
     var info = el('div', 'trabajo-info');
-    if (item.vistas) {
-      art.classList.add('trabajo--vistas');
-      // La cifra se anima en pantalla; el lector de pantalla oye la frase completa
-      var vistas = el('p', 'trabajo-vistas');
-      vistas.setAttribute('aria-label', 'Más de ' + formatoVistas(item.vistas, true) + (item.vistas >= 1e6 ? ' de' : '') + ' visualizaciones' + (item.vistasNota ? ' ' + item.vistasNota : ''));
-      var cifra = el('strong', 'trabajo-vistas-cifra', '+' + formatoVistas(item.vistas));
-      cifra.setAttribute('aria-hidden', 'true');
-      cifra.setAttribute('data-hasta', String(item.vistas));
-      vistas.appendChild(cifra);
-      var etiqueta = el('span', 'trabajo-vistas-texto', 'visualizaciones' + (item.vistasNota ? ' ' + item.vistasNota : ''));
-      etiqueta.setAttribute('aria-hidden', 'true');
-      vistas.appendChild(etiqueta);
-      info.appendChild(vistas);
-    }
     info.appendChild(el('p', 'trabajo-marca', item.marca));
     info.appendChild(el('p', 'trabajo-sub', item.sub));
     if (item.credito) info.appendChild(el('p', 'trabajo-credito', item.credito));
@@ -254,14 +240,34 @@
 
   var heroVideos = document.getElementById('hero-videos');
   if (heroVideos) {
-    PRINCIPALES.forEach(function (t) { heroVideos.appendChild(crearTarjeta(t, PRINCIPALES, true)); });
+    // Cada video va con su cifra de visualizaciones debajo
+    PRINCIPALES.forEach(function (t) {
+      var envoltura = el('div', 'hero-video');
+      envoltura.appendChild(crearTarjeta(t, PRINCIPALES, true));
+      if (t.vistas) envoltura.appendChild(crearVistas(t));
+      heroVideos.appendChild(envoltura);
+    });
     animarVistas(heroVideos);
+  }
+
+  // La cifra se anima en pantalla; el lector de pantalla oye la frase completa
+  function crearVistas(item) {
+    var vistas = el('p', 'hero-vistas');
+    vistas.setAttribute('aria-label', item.marca + ': más de ' + formatoVistas(item.vistas, true) + (item.vistas >= 1e6 ? ' de' : '') + ' visualizaciones' + (item.vistasNota ? ' ' + item.vistasNota : ''));
+    var cifra = el('strong', 'hero-vistas-cifra', '+' + formatoVistas(item.vistas));
+    cifra.setAttribute('aria-hidden', 'true');
+    cifra.setAttribute('data-hasta', String(item.vistas));
+    vistas.appendChild(cifra);
+    var texto = el('span', 'hero-vistas-texto', 'visualizaciones' + (item.vistasNota ? ' ' + item.vistasNota : ''));
+    texto.setAttribute('aria-hidden', 'true');
+    vistas.appendChild(texto);
+    return vistas;
   }
 
   // Cuenta de 0 a la cifra de visualizaciones cuando las tarjetas se ven
   // (espera a que se cierre el loader; con movimiento reducido no anima)
   function animarVistas(zona) {
-    var cifras = [].slice.call(zona.querySelectorAll('.trabajo-vistas-cifra'));
+    var cifras = [].slice.call(zona.querySelectorAll('.hero-vistas-cifra'));
     if (!cifras.length || movimientoReducido || !('IntersectionObserver' in window)) return;
     cifras.forEach(function (c) { c.textContent = '+0'; });
 
@@ -844,6 +850,8 @@
 
     function autoplay() {
       if (autoTerminado || movimientoReducido || !enPantalla) return;
+      // En el inicio: espera a que se cierre el loader
+      if (document.documentElement.classList.contains('cargando')) { setTimeout(autoplay, 300); return; }
       if (!audios[actualAudio].paused) return;
       reproducir(actualAudio);
     }

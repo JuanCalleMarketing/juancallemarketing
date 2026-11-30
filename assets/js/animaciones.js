@@ -143,7 +143,7 @@
     if (introPendiente && !introHecha) {
       introHecha = true;
       var palabrasH1 = dividirPalabras(document.getElementById('hero-titulo'), true);
-      var tarjetasHero = gsap.utils.toArray('.hero-videos .trabajo');
+      var tarjetasHero = gsap.utils.toArray('.hero-videos .hero-video');
       // Empieza mientras el telón del loader sube
       gsap.timeline({ delay: salidaLoader + 0.3, defaults: { ease: 'expo.out', duration: 1.1 } })
         .from('.hero-rol', { y: 18, opacity: 0, duration: 0.8 })
@@ -162,7 +162,7 @@
           // Solo opacidad: el transform lo comparte con la profundidad al hacer scroll
           clearProps: 'opacity'
         }, 0.3)
-        .from('.hero-pie, .hero-scroll', { opacity: 0, duration: 0.8, clearProps: 'opacity' }, '-=0.7');
+        .from('.hero-pie, .hero-scroll, .hero-lado .audios', { opacity: 0, duration: 0.8, clearProps: 'opacity' }, '-=0.7');
     }
     mostrarInicio();
 
@@ -192,7 +192,7 @@
 
     // Profundidad escalonada: cada tarjeta del inicio se mueve a su propia velocidad
     var profundidad = c.grande ? [10, -6, 14] : [8, -5, 10];
-    gsap.utils.toArray('.hero-videos .trabajo').forEach(function (t, i) {
+    gsap.utils.toArray('.hero-videos .hero-video').forEach(function (t, i) {
       gsap.fromTo(t, { yPercent: profundidad[i] || 0 }, {
         yPercent: -(profundidad[i] || 0),
         ease: 'none',
