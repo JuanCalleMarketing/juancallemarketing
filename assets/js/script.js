@@ -6,10 +6,12 @@
    funcionan aunque GSAP no cargue. Las animaciones viven aparte,
    en assets/js/animaciones.js.
 
-   Para agregar o cambiar videos y piezas, edita la lista
-   "PORTAFOLIO" y "PRINCIPALES" de más abajo.
+   Para agregar o cambiar videos y piezas, edita las listas
+   "PRINCIPALES", "MIS_MARCAS" y "CB_STUDIO" de más abajo.
    Cada trabajo necesita su portada en la carpeta assets/images/portadas/
-   (el nombre del archivo va en el campo "portada", sin el .jpg).
+   con el código de la publicación como nombre: por ejemplo, el reel
+   instagram.com/reel/DgOWsICoCYD/ usa DgOWsICoCYD.jpg y el TikTok
+   vt.tiktok.com/ZSsUHcfL2/ usa ZSsUHcfL2.jpg.
    Si falta la portada, la tarjeta muestra "Portada pendiente".
    ============================================================ */
 
@@ -26,58 +28,88 @@
   function instagram(codigo, tipo) {
     var ruta = tipo === 'Publicación' ? 'p' : 'reel';
     var base = 'https://www.instagram.com/' + ruta + '/' + codigo + '/';
-    return { red: 'instagram', tipo: tipo || 'Reel', enlace: base, embed: base + 'embed/' };
+    return { red: 'instagram', tipo: tipo || 'Reel', codigo: codigo, enlace: base, embed: base + 'embed/' };
   }
 
   // TikTok: "corto" es el código del enlace vt.tiktok.com.
   // "id" es el número largo del video (tiktok.com/@usuario/video/NUMERO);
   // con él el reproductor carga directo. Si falta, se busca automáticamente.
   function tiktok(corto, id) {
-    return { red: 'tiktok', tipo: 'Video', enlace: 'https://vt.tiktok.com/' + corto + '/', tiktokId: id || '' };
+    return { red: 'tiktok', tipo: 'Video', codigo: corto, enlace: 'https://vt.tiktok.com/' + corto + '/', tiktokId: id || '' };
   }
 
+  // "portada" es opcional: por defecto se usa el código de la publicación
   function trabajo(datos, red) {
-    var t = { marca: datos.marca, grupo: datos.grupo || datos.marca, portada: CARPETA_PORTADAS + datos.portada + '.jpg', credito: datos.credito || '', principal: !!datos.principal };
+    var t = {
+      marca: datos.marca,
+      grupo: datos.grupo || datos.marca,
+      portada: CARPETA_PORTADAS + (datos.portada || red.codigo) + '.jpg',
+      credito: datos.credito || '',
+      bloque: datos.bloque || '',
+      vistas: datos.vistas || 0,
+      vistasNota: datos.vistasNota || ''
+    };
     for (var k in red) t[k] = red[k];
     return t;
   }
 
   var CB = '© CB Studio';
 
-  /* ---------- Los 3 videos principales (parte de arriba) ---------- */
+  /* ---------- Los 3 videos principales (parte de arriba) ----------
+     "vistas" es la cifra que se anima en la tarjeta y "vistasNota" el
+     texto corto que la acompaña. */
 
   var PRINCIPALES = [
-    trabajo({ marca: 'Magno Cosmetics', portada: 'magno-cosmetics', credito: CB, principal: true }, instagram('DdaJPPcTzN3')),
-    trabajo({ marca: 'Celu Antioquia', portada: 'celu-antioquia', credito: 'Formato propio', principal: true }, tiktok('ZSgBmtGR2', '7693724847360249106')),
-    trabajo({ marca: 'Before', portada: 'before', credito: CB, principal: true }, tiktok('ZSgBmTXgg', '7696303231932140818'))
+    trabajo({ marca: 'Perfumes Montana', vistas: 2000000, vistasNota: 'en menos de 2 días' }, instagram('DgOWsICoCYD')),
+    trabajo({ marca: 'Malawy', credito: CB, vistas: 1700000 }, instagram('DflKGV4hw70')),
+    trabajo({ marca: 'Perfumes Montana', vistas: 350000, vistasNota: 'en menos de 24 horas' }, instagram('DgJKPbnxiBW'))
   ];
 
-  /* ---------- Portafolio ---------- */
+  /* ---------- Portafolio ----------
+     Dos bloques: las marcas de Juan Calle Marketing y los videos de
+     CB Studio (agencia de la que Juan es socio). */
 
-  var PORTAFOLIO = [
-    // Abogado Sergio
-    trabajo({ marca: 'Abogado Sergio', portada: 'abogado-sergio-1' }, instagram('DdU76rrtBrV')),
-    trabajo({ marca: 'Abogado Sergio', portada: 'abogado-sergio-2' }, instagram('DbWucQkta0x')),
-    trabajo({ marca: 'Abogado Sergio', portada: 'abogado-sergio-3' }, instagram('DdnBfa2tDfe')),
-    trabajo({ marca: 'Abogado Sergio', portada: 'abogado-sergio-4' }, instagram('DdC-FBINdj1')),
-    // Videos que edité para CB Studio
-    trabajo({ marca: 'Magno', portada: 'magno-1', credito: CB }, instagram('Ddm95IwzETk')),
-    trabajo({ marca: 'Magno', portada: 'magno-2', credito: CB }, instagram('Dc2IkIHzUqO')),
-    trabajo({ marca: 'Magno', portada: 'magno-3', credito: CB }, instagram('Dd49uUYzpnC')),
-    trabajo({ marca: 'Íntimas', portada: 'intimas-1', credito: CB }, tiktok('ZSgBukAxB', '7696304216268147975')),
-    trabajo({ marca: 'Íntimas', portada: 'intimas-2', credito: CB }, tiktok('ZSgBunEMS', '7694087416122002695')),
-    trabajo({ marca: 'Íntimas', portada: 'intimas-3', credito: CB }, tiktok('ZSgBuvtaD', '7675512699345800468')),
-    trabajo({ marca: 'Malawy', portada: 'malawy-1', credito: CB }, tiktok('ZSgBHR7tG', '7683677464693902612')),
-    trabajo({ marca: 'Malawy', portada: 'malawy-2', credito: CB }, instagram('Dd49LauhWRi')),
-    // ZenKon
-    trabajo({ marca: 'ZenKon', portada: 'zenkon-1' }, instagram('DTTIaj0D8a8')),
-    trabajo({ marca: 'ZenKon', portada: 'zenkon-2' }, instagram('Da0Txu7tvSH')),
-    trabajo({ marca: 'ZenKon', portada: 'zenkon-3' }, instagram('Dbvo2rSupMo')),
-    trabajo({ marca: 'Renuevo', portada: 'renuevo-1', credito: CB }, instagram('DdFoZbbNaXs')),
-    // Marca personal (TikTok @juancalle___)
-    trabajo({ marca: 'Marca personal', portada: 'marca-personal-1' }, tiktok('ZSgyCPSWg', '7677766552761978119')),
-    trabajo({ marca: 'Marca personal', portada: 'marca-personal-2' }, tiktok('ZSgyCUjpU', '7676321883171720455'))
+  var MIS_MARCAS = [
+    // Vamos Travel
+    trabajo({ marca: 'Vamos Travel' }, tiktok('ZSsU9h58t', '7699649689301306632')),
+    trabajo({ marca: 'Vamos Travel' }, tiktok('ZSsU9rBqS', '7701509042325163282')),
+    trabajo({ marca: 'Vamos Travel' }, instagram('Df3KLEOvzgV')),
+    // Perfumes Montana
+    trabajo({ marca: 'Perfumes Montana' }, instagram('DgOWsICoCYD')),
+    trabajo({ marca: 'Perfumes Montana' }, instagram('DgJKPbnxiBW')),
+    // Celu Antioquia
+    trabajo({ marca: 'Celu Antioquia' }, instagram('DeLHVFtu_hG')),
+    // Abogado Sergio Rivas
+    trabajo({ marca: 'Abogado Sergio Rivas' }, instagram('DfGMtZrtM-X')),
+    trabajo({ marca: 'Abogado Sergio Rivas' }, instagram('DdU76rrtBrV')),
+    trabajo({ marca: 'Abogado Sergio Rivas' }, instagram('DdaIfQgtaXP'))
   ];
+
+  var CB_STUDIO = [
+    // Magno
+    trabajo({ marca: 'Magno', credito: CB }, tiktok('ZSsUHcfL2', '7686668132349447432')),
+    trabajo({ marca: 'Magno', credito: CB }, instagram('Ddm95IwzETk')),
+    trabajo({ marca: 'Magno', credito: CB }, instagram('DfGabawzO1R')),
+    // Íntimas
+    trabajo({ marca: 'Íntimas', credito: CB }, tiktok('ZSsUHcDog', '7696304216268147975')),
+    trabajo({ marca: 'Íntimas', credito: CB }, instagram('DcMxCK3NSjl')),
+    trabajo({ marca: 'Íntimas', credito: CB }, instagram('Df3JVbiNDFo')),
+    // Malawy
+    trabajo({ marca: 'Malawy', credito: CB }, instagram('DflKGV4hw70')),
+    trabajo({ marca: 'Malawy', credito: CB }, instagram('DfGMY2lhGc1')),
+    trabajo({ marca: 'Malawy', credito: CB }, instagram('Dc2HU3zNzDo')),
+    // Renuevo
+    trabajo({ marca: 'Renuevo', credito: CB }, instagram('DfqVpwHNSEq')),
+    trabajo({ marca: 'Renuevo', credito: CB }, instagram('DdFoZbbNaXs'))
+  ];
+
+  var BLOQUES = [
+    { id: 'propias', titulo: 'Marcas de Juan Calle Marketing', texto: 'Estrategia, contenido y pauta para las marcas que acompaño directamente.' },
+    { id: 'cb', titulo: '© CB Studio', texto: 'Soy socio de CB Studio. Estos videos fueron grabados o editados por mí; los derechos de autor son de CB Studio.' }
+  ];
+  MIS_MARCAS.forEach(function (t) { t.bloque = 'propias'; });
+  CB_STUDIO.forEach(function (t) { t.bloque = 'cb'; });
+  var PORTAFOLIO = MIS_MARCAS.concat(CB_STUDIO);
 
   /* ---------- Utilidades ---------- */
 
@@ -102,6 +134,18 @@
   var ICONO_FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 
   function nombreRed(t) { return t.red === 'instagram' ? 'Instagram' : 'TikTok'; }
+
+  // 2000000 → "2M" · 1700000 → "1,7M" · 350000 → "350 mil"
+  // (completo: "2 millones", "1,7 millones", "350 mil")
+  function formatoVistas(n, completo) {
+    if (n >= 1e6) {
+      var m = (Math.floor(n / 1e5) / 10).toFixed(1).replace(/\.0$/, '').replace('.', ',');
+      if (!completo) return m + 'M';
+      return m + (m === '1' ? ' millón' : ' millones');
+    }
+    if (n >= 1000) return Math.floor(n / 1000) + ' mil';
+    return String(Math.floor(n));
+  }
 
   // Pone "Reel 1", "Reel 2"... cuando una marca tiene varios trabajos
   function numerar(lista) {
@@ -176,6 +220,20 @@
     art.appendChild(abrir);
 
     var info = el('div', 'trabajo-info');
+    if (item.vistas) {
+      art.classList.add('trabajo--vistas');
+      // La cifra se anima en pantalla; el lector de pantalla oye la frase completa
+      var vistas = el('p', 'trabajo-vistas');
+      vistas.setAttribute('aria-label', 'Más de ' + formatoVistas(item.vistas, true) + (item.vistas >= 1e6 ? ' de' : '') + ' visualizaciones' + (item.vistasNota ? ' ' + item.vistasNota : ''));
+      var cifra = el('strong', 'trabajo-vistas-cifra', '+' + formatoVistas(item.vistas));
+      cifra.setAttribute('aria-hidden', 'true');
+      cifra.setAttribute('data-hasta', String(item.vistas));
+      vistas.appendChild(cifra);
+      var etiqueta = el('span', 'trabajo-vistas-texto', 'visualizaciones' + (item.vistasNota ? ' ' + item.vistasNota : ''));
+      etiqueta.setAttribute('aria-hidden', 'true');
+      vistas.appendChild(etiqueta);
+      info.appendChild(vistas);
+    }
     info.appendChild(el('p', 'trabajo-marca', item.marca));
     info.appendChild(el('p', 'trabajo-sub', item.sub));
     if (item.credito) info.appendChild(el('p', 'trabajo-credito', item.credito));
@@ -197,6 +255,40 @@
   var heroVideos = document.getElementById('hero-videos');
   if (heroVideos) {
     PRINCIPALES.forEach(function (t) { heroVideos.appendChild(crearTarjeta(t, PRINCIPALES, true)); });
+    animarVistas(heroVideos);
+  }
+
+  // Cuenta de 0 a la cifra de visualizaciones cuando las tarjetas se ven
+  // (espera a que se cierre el loader; con movimiento reducido no anima)
+  function animarVistas(zona) {
+    var cifras = [].slice.call(zona.querySelectorAll('.trabajo-vistas-cifra'));
+    if (!cifras.length || movimientoReducido || !('IntersectionObserver' in window)) return;
+    cifras.forEach(function (c) { c.textContent = '+0'; });
+
+    function contar() {
+      var inicio = performance.now();
+      var duracion = 2200;
+      (function cuadro(ahora) {
+        var p = Math.min(1, (ahora - inicio) / duracion);
+        var suave = 1 - Math.pow(1 - p, 4);
+        cifras.forEach(function (c) {
+          c.textContent = '+' + formatoVistas(Number(c.getAttribute('data-hasta')) * suave);
+        });
+        if (p < 1) requestAnimationFrame(cuadro);
+      })(inicio);
+    }
+
+    function cuandoCargue() {
+      if (document.documentElement.classList.contains('cargando')) { setTimeout(cuandoCargue, 150); return; }
+      setTimeout(contar, 500);
+    }
+
+    var obs = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      obs.disconnect();
+      cuandoCargue();
+    }, { threshold: 0.3 });
+    obs.observe(zona);
   }
 
   /* ---------- Portafolio: filtros y galería ---------- */
@@ -219,7 +311,16 @@
   function pintarFiltros() {
     if (!filtros) return;
     filtros.textContent = '';
+    var bloquePrevio = null;
     ['Todos'].concat(gruposUnicos()).forEach(function (g) {
+      // Separador antes de las marcas de CB Studio
+      var primero = g === 'Todos' ? null : PORTAFOLIO.filter(function (t) { return t.grupo === g; })[0];
+      if (primero && bloquePrevio && primero.bloque !== bloquePrevio) {
+        var sep = el('span', 'filtros-separador', 'CB Studio');
+        sep.setAttribute('aria-hidden', 'true');
+        filtros.appendChild(sep);
+      }
+      if (primero) bloquePrevio = primero.bloque;
       var b = el('button', 'filtro', g);
       b.type = 'button';
       b.setAttribute('aria-pressed', String(g === grupoActivo));
@@ -227,7 +328,7 @@
       b.addEventListener('click', function () {
         if (g === grupoActivo) return;
         grupoActivo = g;
-        [].forEach.call(filtros.children, function (otro) {
+        [].forEach.call(filtros.querySelectorAll('.filtro'), function (otro) {
           otro.setAttribute('aria-pressed', String(otro === b));
         });
         cambiarGaleria();
@@ -240,16 +341,36 @@
     return PORTAFOLIO.filter(function (t) { return grupoActivo === 'Todos' || t.grupo === grupoActivo; });
   }
 
+  // Cada bloque (marcas propias / CB Studio) lleva su título y su propia
+  // grilla; el visor recorre la lista filtrada completa
   function pintarGaleria() {
     if (!galeria) return;
     galeria.textContent = '';
     var lista = listaActual();
-    lista.forEach(function (t, i) {
-      var tarjeta = crearTarjeta(t, lista, false);
-      // Ritmo editorial: la primera pieza (y la décima en listas largas) va en grande
-      if (i === 0 && lista.length > 2) tarjeta.classList.add('trabajo--destacada');
-      if (i === 9 && lista.length > 12) tarjeta.classList.add('trabajo--destacada', 'trabajo--derecha');
-      galeria.appendChild(tarjeta);
+    BLOQUES.forEach(function (bq, n) {
+      var piezas = lista.filter(function (t) { return t.bloque === bq.id; });
+      if (!piezas.length) return;
+      var seccion = el('section', 'galeria-bloque galeria-bloque--' + bq.id);
+      seccion.setAttribute('aria-labelledby', 'bloque-' + bq.id);
+      var cab = el('div', 'galeria-bloque-cabeza');
+      var h = el('h3', '', bq.titulo);
+      h.id = 'bloque-' + bq.id;
+      cab.appendChild(h);
+      cab.appendChild(el('p', '', bq.texto));
+      seccion.appendChild(cab);
+      var grilla = el('div', 'galeria');
+      piezas.forEach(function (t, i) {
+        var tarjeta = crearTarjeta(t, lista, false);
+        // Ritmo editorial: la primera pieza de cada bloque va en grande
+        // (en el segundo bloque, a la derecha)
+        if (i === 0 && piezas.length > 2) {
+          tarjeta.classList.add('trabajo--destacada');
+          if (n % 2) tarjeta.classList.add('trabajo--derecha');
+        }
+        grilla.appendChild(tarjeta);
+      });
+      seccion.appendChild(grilla);
+      galeria.appendChild(seccion);
     });
     conteo.textContent = lista.length + (lista.length === 1 ? ' trabajo' : ' trabajos') + (grupoActivo === 'Todos' ? '' : ' de ' + grupoActivo);
   }
@@ -650,6 +771,142 @@
     pila.addEventListener('pointercancel', function () { inicioX = null; });
 
     pintarPila();
+  }
+
+  /* ---------- Testimonios en audio ----------
+     Al llegar al bloque los audios suenan solos, uno tras otro, y se
+     pausan al salir de él. El botón de sonido los silencia (y se
+     recuerda en este navegador).
+     Los navegadores no dejan sonar audio hasta que la persona toca o
+     hace clic en la página: si se bloquea, empieza en su primer toque
+     o clic mientras el bloque esté en pantalla. Con movimiento
+     reducido no hay reproducción automática. */
+
+  var zonaAudios = document.getElementById('audios');
+  if (zonaAudios) {
+    var tarjetasAudio = [].slice.call(zonaAudios.querySelectorAll('.audio'));
+    var audios = tarjetasAudio.map(function (t) { return t.querySelector('audio'); });
+    var botonSonido = document.getElementById('audios-sonido');
+    var aviso = document.getElementById('audios-aviso');
+    var actualAudio = 0;
+    var enPantalla = false;
+    var autoTerminado = false; // ya sonaron los 3 o la persona tomó el control
+    var esperandoGesto = false;
+    var silenciado = false;
+    try { silenciado = localStorage.getItem('jcm-audios-silencio') === '1'; } catch (e) {}
+
+    function tiempo(s) {
+      if (!isFinite(s)) return '0:00';
+      s = Math.max(0, Math.round(s));
+      return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    }
+
+    function pintarSonido() {
+      audios.forEach(function (a) { a.muted = silenciado; });
+      botonSonido.setAttribute('aria-pressed', String(silenciado));
+      botonSonido.querySelector('.audios-sonido-texto').textContent = silenciado ? 'Activar sonido' : 'Silenciar';
+      zonaAudios.classList.toggle('audios--silencio', silenciado);
+    }
+
+    function pintarAudio(i) {
+      var a = audios[i];
+      var t = tarjetasAudio[i];
+      var sonando = !a.paused && !a.ended;
+      t.classList.toggle('audio--sonando', sonando);
+      var b = t.querySelector('.audio-play');
+      b.setAttribute('aria-pressed', String(sonando));
+      b.setAttribute('aria-label', (sonando ? 'Pausar' : 'Escuchar') + ' ' + t.getAttribute('data-nombre'));
+      var p = a.duration ? a.currentTime / a.duration : 0;
+      t.style.setProperty('--progreso', p.toFixed(4));
+      t.querySelector('.audio-tiempo').textContent = sonando || a.currentTime ? tiempo(a.currentTime) + ' / ' + tiempo(a.duration) : tiempo(a.duration);
+    }
+
+    function pausarTodos(excepto) {
+      audios.forEach(function (a) { if (a !== excepto && !a.paused) a.pause(); });
+    }
+
+    function reproducir(i) {
+      actualAudio = i;
+      var a = audios[i];
+      pausarTodos(a);
+      var promesa = a.play();
+      if (promesa && promesa.catch) {
+        promesa.then(function () {
+          esperandoGesto = false;
+          aviso.hidden = true;
+        }).catch(function () {
+          // Bloqueado por el navegador: se intenta en el primer gesto
+          esperandoGesto = true;
+          aviso.hidden = false;
+        });
+      }
+    }
+
+    function autoplay() {
+      if (autoTerminado || movimientoReducido || !enPantalla) return;
+      if (!audios[actualAudio].paused) return;
+      reproducir(actualAudio);
+    }
+
+    audios.forEach(function (a, i) {
+      ['play', 'pause', 'loadedmetadata', 'timeupdate'].forEach(function (ev) {
+        a.addEventListener(ev, function () { pintarAudio(i); });
+      });
+      a.addEventListener('ended', function () {
+        a.currentTime = 0;
+        pintarAudio(i);
+        if (i + 1 < audios.length && !autoTerminado) reproducir(i + 1);
+        else { autoTerminado = true; actualAudio = 0; }
+      });
+      tarjetasAudio[i].querySelector('.audio-play').addEventListener('click', function () {
+        autoTerminado = true; // desde aquí manda la persona
+        esperandoGesto = false;
+        aviso.hidden = true;
+        if (a.paused) reproducir(i);
+        else a.pause();
+      });
+      // Clic en la barra: salta a ese punto
+      tarjetasAudio[i].querySelector('.audio-barra').addEventListener('click', function (e) {
+        if (!a.duration) return;
+        var r = this.getBoundingClientRect();
+        a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * a.duration;
+        pintarAudio(i);
+      });
+      pintarAudio(i);
+    });
+
+    botonSonido.addEventListener('click', function () {
+      silenciado = !silenciado;
+      try { localStorage.setItem('jcm-audios-silencio', silenciado ? '1' : '0'); } catch (e) {}
+      pintarSonido();
+    });
+
+    // Primer toque, clic o tecla en la página: si el navegador bloqueó el audio, arranca
+    ['pointerdown', 'keydown'].forEach(function (tipo) {
+      document.addEventListener(tipo, function (e) {
+        if (!esperandoGesto || !enPantalla) return;
+        if (e.target.closest && e.target.closest('#audios button')) return; // los botones ya actúan
+        esperandoGesto = false;
+        autoplay();
+      }, true);
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entradas) {
+        var e = entradas[0];
+        enPantalla = e.isIntersecting && e.intersectionRatio >= 0.5;
+        if (enPantalla) autoplay();
+        else pausarTodos(null);
+      }, { threshold: [0, 0.5] }).observe(zonaAudios);
+    }
+
+    // Con el video abierto o la pestaña oculta, los audios callan
+    document.addEventListener('visibilitychange', function () { if (document.hidden) pausarTodos(null); });
+    new MutationObserver(function () {
+      if (document.documentElement.classList.contains('visor-abierto')) pausarTodos(null);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    pintarSonido();
   }
 
   /* ---------- Menú en celular ---------- */
