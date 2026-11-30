@@ -351,10 +351,8 @@
       cab.appendChild(el('p', '', bq.texto));
       seccion.appendChild(cab);
       var grilla = el('div', 'galeria');
-      piezas.forEach(function (t, i) {
+      piezas.forEach(function (t) {
         var tarjeta = crearTarjeta(t, lista, false);
-        // Ritmo editorial: la primera pieza va en grande
-        if (i === 0 && piezas.length > 2) tarjeta.classList.add('trabajo--destacada');
         grilla.appendChild(tarjeta);
       });
       seccion.appendChild(grilla);
