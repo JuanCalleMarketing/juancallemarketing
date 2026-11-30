@@ -768,18 +768,6 @@ p { margin: 0 0 1rem; }
 .galeria-bloque-cabeza p { max-width: 34em; margin: 0; font-size: .95rem; line-height: 1.55; color: var(--claro-suave); }
 .galeria-bloque--cb .galeria-bloque-cabeza h3 { color: var(--verde); }
 
-.filtros-separador {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  margin-inline: .35rem .1rem;
-  font-size: .75rem;
-  font-weight: var(--fuerte);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--claro-suave);
-}
-.filtros-separador::before { content: ""; width: 1px; height: 1.6em; background: #343A34; }
 
 /* Tarjeta de video o pieza (usada en el inicio y en el portafolio) */
 .trabajo {

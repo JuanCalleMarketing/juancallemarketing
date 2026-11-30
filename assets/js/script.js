@@ -104,8 +104,8 @@
   ];
 
   var BLOQUES = [
-    { id: 'propias', titulo: 'Marcas de Juan Calle Marketing', texto: 'Estrategia, contenido y pauta para las marcas que acompaño directamente.' },
-    { id: 'cb', titulo: '© CB Studio', texto: 'Soy socio de CB Studio. Estos videos fueron grabados o editados por mí; los derechos de autor son de CB Studio.' }
+    { id: 'propias', filtro: 'Marcas Juan Calle Marketing', titulo: 'Marcas de Juan Calle Marketing', texto: 'Estrategia, contenido y pauta para las marcas que acompaño directamente.' },
+    { id: 'cb', filtro: 'Marcas CB Studio', titulo: '© CB Studio', texto: 'Soy socio de CB Studio. Estos videos fueron grabados o editados por mí; los derechos de autor son de CB Studio.' }
   ];
   MIS_MARCAS.forEach(function (t) { t.bloque = 'propias'; });
   CB_STUDIO.forEach(function (t) { t.bloque = 'cb'; });
@@ -302,38 +302,24 @@
   var galeria = document.getElementById('galeria');
   var filtros = document.getElementById('filtros');
   var conteo = document.getElementById('conteo');
-  var grupoActivo = 'Todos';
+  // Dos filtros: uno por bloque. Al elegir uno se ve solo esa sección.
+  var bloqueActivo = BLOQUES[0].id;
 
-  function gruposUnicos() {
-    var g = [];
-    PORTAFOLIO.forEach(function (t) { if (g.indexOf(t.grupo) === -1) g.push(t.grupo); });
-    return g;
-  }
-
-  function contar(grupo) {
-    return grupo === 'Todos' ? PORTAFOLIO.length : PORTAFOLIO.filter(function (t) { return t.grupo === grupo; }).length;
+  function contar(id) {
+    return PORTAFOLIO.filter(function (t) { return t.bloque === id; }).length;
   }
 
   function pintarFiltros() {
     if (!filtros) return;
     filtros.textContent = '';
-    var bloquePrevio = null;
-    ['Todos'].concat(gruposUnicos()).forEach(function (g) {
-      // Separador antes de las marcas de CB Studio
-      var primero = g === 'Todos' ? null : PORTAFOLIO.filter(function (t) { return t.grupo === g; })[0];
-      if (primero && bloquePrevio && primero.bloque !== bloquePrevio) {
-        var sep = el('span', 'filtros-separador', 'CB Studio');
-        sep.setAttribute('aria-hidden', 'true');
-        filtros.appendChild(sep);
-      }
-      if (primero) bloquePrevio = primero.bloque;
-      var b = el('button', 'filtro', g);
+    BLOQUES.forEach(function (bq) {
+      var b = el('button', 'filtro', bq.filtro);
       b.type = 'button';
-      b.setAttribute('aria-pressed', String(g === grupoActivo));
-      b.appendChild(el('span', 'filtro-n', String(contar(g))));
+      b.setAttribute('aria-pressed', String(bq.id === bloqueActivo));
+      b.appendChild(el('span', 'filtro-n', String(contar(bq.id))));
       b.addEventListener('click', function () {
-        if (g === grupoActivo) return;
-        grupoActivo = g;
+        if (bq.id === bloqueActivo) return;
+        bloqueActivo = bq.id;
         [].forEach.call(filtros.querySelectorAll('.filtro'), function (otro) {
           otro.setAttribute('aria-pressed', String(otro === b));
         });
@@ -344,16 +330,16 @@
   }
 
   function listaActual() {
-    return PORTAFOLIO.filter(function (t) { return grupoActivo === 'Todos' || t.grupo === grupoActivo; });
+    return PORTAFOLIO.filter(function (t) { return t.bloque === bloqueActivo; });
   }
 
-  // Cada bloque (marcas propias / CB Studio) lleva su título y su propia
-  // grilla; el visor recorre la lista filtrada completa
+  // La sección elegida lleva su título, su explicación y su grilla;
+  // el visor recorre solo sus videos
   function pintarGaleria() {
     if (!galeria) return;
     galeria.textContent = '';
     var lista = listaActual();
-    BLOQUES.forEach(function (bq, n) {
+    BLOQUES.forEach(function (bq) {
       var piezas = lista.filter(function (t) { return t.bloque === bq.id; });
       if (!piezas.length) return;
       var seccion = el('section', 'galeria-bloque galeria-bloque--' + bq.id);
@@ -367,18 +353,14 @@
       var grilla = el('div', 'galeria');
       piezas.forEach(function (t, i) {
         var tarjeta = crearTarjeta(t, lista, false);
-        // Ritmo editorial: la primera pieza de cada bloque va en grande
-        // (en el segundo bloque, a la derecha)
-        if (i === 0 && piezas.length > 2) {
-          tarjeta.classList.add('trabajo--destacada');
-          if (n % 2) tarjeta.classList.add('trabajo--derecha');
-        }
+        // Ritmo editorial: la primera pieza va en grande
+        if (i === 0 && piezas.length > 2) tarjeta.classList.add('trabajo--destacada');
         grilla.appendChild(tarjeta);
       });
       seccion.appendChild(grilla);
       galeria.appendChild(seccion);
     });
-    conteo.textContent = lista.length + (lista.length === 1 ? ' trabajo' : ' trabajos') + (grupoActivo === 'Todos' ? '' : ' de ' + grupoActivo);
+    conteo.textContent = lista.length + (lista.length === 1 ? ' video' : ' videos');
   }
 
   // Cambio breve: se desvanece, se repinta y animaciones.js hace la entrada
